@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from app import main
 from app.main import EXAMPLE, app
+from app.monitoring import EVERY, WINDOW
 from monitoring.simulate_drift import shift_sizes
 from src.model import load_data, split_xy
 
@@ -115,13 +116,16 @@ def test_logs_are_structured_and_hide_the_input(client):
 
 def test_live_drift(client):
     features, _ = split_xy(load_data())
-    sample = features.sample(100, random_state=0)
+    window = main.state["drift"]
+    # A full window of distinct rows, ending exactly when the API recomputes the drift.
+    size = WINDOW + (-(window.seen + WINDOW)) % EVERY
+    sample = features.sample(size, random_state=0)
+
     for row in sample.to_numpy().tolist():
         client.post("/predict", json={"features": row})
-    while main.state["drift"].seen % 20:
-        client.post("/predict", json={"features": sample.iloc[0].tolist()})
     assert client.get("/drift").json()["drift_detected"] is False
-    for row in shift_sizes(sample).to_numpy().tolist():
+
+    for row in shift_sizes(sample.head(WINDOW)).to_numpy().tolist():
         client.post("/predict", json={"features": row})
     report = client.get("/drift").json()
     assert report["drift_detected"] is True

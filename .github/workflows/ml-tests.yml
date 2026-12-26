@@ -59,7 +59,9 @@ jobs:
       - name: Known vulnerabilities in the runtime dependencies
         run: |
           pip install "$(grep -E '^pip-audit==' requirements-dev.txt | cut -d' ' -f1)"
-          pip-audit -r requirements.txt
+          # One documented exception (docs/SECURITY.md): no fixed Pillow exists yet, and nothing here
+          # opens an image. Any other vulnerability still fails this job.
+          pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
       - name: Secrets in the whole Git history
         run: |
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 \

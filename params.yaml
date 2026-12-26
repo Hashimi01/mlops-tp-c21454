@@ -9,7 +9,7 @@ train:
   random_state: 42
   cv_folds: 5
 
-# Acceptance policy, written before any model was validated (see docs/tp4.md).
+# Acceptance policy, written before any model was validated (see docs/RAPPORT.md, TP 4).
 validate:
   min_accuracy: 0.90
   min_f1: 0.90

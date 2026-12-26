@@ -12,3 +12,6 @@ mlartifacts/
 # Rebuilt by `dvc repro`; DVC tracks their versions in dvc.lock
 /data/
 /models/
+# Rebuilt by `python -m monitoring.detect_drift`
+reports/drift_*
+reports/evidently_*

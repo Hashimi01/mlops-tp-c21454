@@ -33,7 +33,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
 
       - name: "TP 1: tracked experiments"
-        run: python -m src.experiments 2> /dev/null | tee $E/tp1_experiments.txt
+        run: mkdir -p $E && python -m src.experiments 2> /dev/null | tee $E/tp1_experiments.txt
 
       - name: "TP 2: three reproducibility experiments"
         run: |

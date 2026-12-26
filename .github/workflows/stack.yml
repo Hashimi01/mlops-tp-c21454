@@ -49,8 +49,8 @@ jobs:
       - name: "TP 5: build and start every service with one command"
         run: |
           docker compose up --build -d
-          for i in $(seq 1 30); do curl -sf localhost:3000/api/health > /dev/null && break; sleep 2; done
-          { echo '$ docker compose ps'; docker compose ps --all --format 'table {{.Service}}\t{{.State}}\t{{.Health}}\t{{.Ports}}'
+          for i in $(seq 1 60); do docker compose ps api | grep -q "(healthy)" && break; sleep 2; done
+          { echo '$ docker compose ps'; docker compose ps --all --format "table {{.Service}}\t{{.Status}}\t{{.Ports}}"
             echo; echo '$ docker compose logs bootstrap'; docker compose logs --no-log-prefix bootstrap | grep -E 'Registered|Version|PASS|FAIL|Validation|Promotion'
             echo; echo '$ docker compose exec api id'; docker compose exec -T api id; } | tee $E/tp5_containers.txt
 
@@ -108,6 +108,7 @@ jobs:
         run: |
           python -m monitoring.detect_drift --evidently | tee $E/tp6_drift_summary.json
           cp reports/drift_*.csv $E/
+          python -m scripts.drift_false_alarms | tee $E/tp6_threshold.txt
 
       - name: "TP 6: live drift and Prometheus alert"
         run: |

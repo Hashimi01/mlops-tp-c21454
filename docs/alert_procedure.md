@@ -10,7 +10,7 @@ Cycle : **détection → notification → investigation → correction → véri
 | `HighErrorRate` | Plus de 5 % de réponses 5xx pendant 1 min | Critique | Chercher `"status": 500` dans les logs, puis suivre le `request_id` | Si l'erreur date d'une promotion : retour arrière |
 | `HighLatencyP95` | P95 de `/predict` > 500 ms pendant 1 min | Avertissement | Comparer `latency_ms` et `model_ms` : le modèle ou la couche HTTP ? | Réduire la charge ou ajouter une instance |
 | `HighCPU` | Plus de 85 % d'un cœur pendant 5 min | Avertissement | Nombre de requêtes par seconde dans Grafana | Même action que ci-dessus |
-| `DataDrift` | Au moins 30 % des variables en dérive | Avertissement | `GET /drift` donne la liste des variables | Suivre la procédure ci-dessous |
+| `DataDrift` | Au moins 20 % des variables en dérive | Avertissement | `GET /drift` donne la liste des variables | Suivre la procédure ci-dessous |
 
 Les alertes sont visibles dans Prometheus (`http://localhost:9090/alerts`). Aucun envoi d'e-mail ou de
 message n'est configuré : il faudrait ajouter Alertmanager.

@@ -277,7 +277,7 @@
        },
        {
         "color": "red",
-        "value": 0.3
+        "value": 0.2
        }
       ]
      }
@@ -458,7 +458,7 @@
   },
   {
    "id": 9,
-   "title": "Share of features in drift (alert at 30%)",
+   "title": "Share of features in drift (alert at 20%)",
    "type": "timeseries",
    "datasource": {
     "type": "prometheus",
@@ -499,7 +499,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "vector(0.3)",
+     "expr": "vector(0.2)",
      "legendFormat": "threshold",
      "instant": false,
      "range": true

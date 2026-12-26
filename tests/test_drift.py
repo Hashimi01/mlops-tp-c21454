@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from monitoring.simulate_drift import climate, shift_sizes
-from src.drift import compare, drift_share, psi
+from src.drift import SHARE_THRESHOLD, compare, drift_share, psi
 
 
 def test_psi_of_identical_samples_is_zero():
@@ -33,7 +33,7 @@ def test_same_distribution_raises_no_alarm():
         drift_share(compare(reference, pd.DataFrame(rng.normal(size=(100, 30)), columns=columns)))
         for _ in range(50)
     ]
-    assert max(alarms) < 0.3
+    assert max(alarms) < SHARE_THRESHOLD
 
 
 def test_shift_touches_sizes_only():

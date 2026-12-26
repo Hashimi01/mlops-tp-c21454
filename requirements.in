@@ -1,7 +1,7 @@
 # Runtime: pipeline, registry, API. Edit this file, then run:
 #   uv pip compile --universal --python-version 3.11 requirements.in -o requirements.txt
 numpy
-pandas
+pandas<3  # Evidently 0.7 (drift report) does not import with pandas 3
 scikit-learn
 scipy
 joblib

@@ -6,7 +6,7 @@ from scipy.stats import ks_2samp
 
 ALPHA = 0.05
 PSI_THRESHOLD = 0.2  # usual convention for a large shift, not a law
-SHARE_THRESHOLD = 0.3  # share of drifted features that makes the whole dataset "drifted"
+SHARE_THRESHOLD = 0.2  # share of drifted features that makes the whole dataset "drifted"
 
 
 def psi(reference, current, bins: int = 10) -> float:

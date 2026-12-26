@@ -38,7 +38,7 @@ groups:
         annotations:
           summary: "The API uses more than 85% of one processor core"
       - alert: DataDrift
-        expr: data_drift_share >= 0.3
+        expr: data_drift_share >= 0.2
         for: 15s
         labels: {severity: warning}
         annotations:

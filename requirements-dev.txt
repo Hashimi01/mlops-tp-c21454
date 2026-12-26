@@ -487,7 +487,7 @@ packaging==26.4
     #   pytest
     #   skops
     #   statsmodels
-pandas==3.1.2
+pandas==2.3.3
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -632,6 +632,10 @@ python-multipart==0.0.37
     # via
     #   -c requirements.txt
     #   mlflow-skinny
+pytz==2026.6
+    # via
+    #   -c requirements.txt
+    #   pandas
 pywin32==312 ; sys_platform == 'win32'
     # via
     #   -c requirements.txt
@@ -819,7 +823,7 @@ typing-inspection==0.4.5
     #   fastapi
     #   pydantic
     #   pydantic-settings
-tzdata==2026.6 ; sys_platform == 'emscripten' or sys_platform == 'win32'
+tzdata==2026.6
     # via
     #   -c requirements.txt
     #   faker

@@ -1,0 +1,10 @@
+# Development: tests, DVC, drift report, audits. Same command with this file and requirements-dev.txt.
+-r requirements.in
+-c requirements.txt
+dvc
+pytest
+pytest-cov
+httpx
+ruff
+pip-audit
+evidently

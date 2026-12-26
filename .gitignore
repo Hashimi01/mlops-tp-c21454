@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.log
+# Local MLflow store
+mlflow.db*
+mlruns/
+mlartifacts/
+# Rebuilt by `dvc repro`; DVC tracks their versions in dvc.lock
+/data/
+/models/

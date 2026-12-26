@@ -1,0 +1,17 @@
+# Single source of truth for every experiment setting. DVC watches the values each stage uses.
+prepare:
+  test_size: 0.2
+  random_state: 42
+
+train:
+  C: 1.0
+  max_iter: 1000
+  random_state: 42
+  cv_folds: 5
+
+# Acceptance policy, written before any model was validated (see docs/tp4.md).
+validate:
+  min_accuracy: 0.90
+  min_f1: 0.90
+  min_recall_malignant: 0.90
+  max_cv_f1_drop: 0.005

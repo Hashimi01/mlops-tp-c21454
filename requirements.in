@@ -1,0 +1,13 @@
+# Runtime: pipeline, registry, API. Edit this file, then run:
+#   uv pip compile --universal --python-version 3.11 requirements.in -o requirements.txt
+numpy
+pandas
+scikit-learn
+scipy
+joblib
+pyyaml
+mlflow
+fastapi
+uvicorn
+pydantic>=2.9
+prometheus-client

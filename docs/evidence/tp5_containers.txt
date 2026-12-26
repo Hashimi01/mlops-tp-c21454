@@ -3,7 +3,7 @@ SERVICE      STATUS                     PORTS
 api          Up 6 seconds (healthy)     127.0.0.1:8000->8000/tcp
 bootstrap    Exited (0) 6 seconds ago   
 grafana      Up 6 seconds               127.0.0.1:3000->3000/tcp
-mlflow       Up 21 seconds (healthy)    127.0.0.1:5000->5000/tcp, 8000/tcp
+mlflow       Up 24 seconds (healthy)    127.0.0.1:5000->5000/tcp, 8000/tcp
 prometheus   Up 6 seconds               127.0.0.1:9090->9090/tcp
 
 $ docker compose logs bootstrap

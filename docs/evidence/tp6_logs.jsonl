@@ -1,5 +1,5 @@
-{"time": "2026-12-26T04:08:27+0000", "level": "INFO", "message": "request", "request_id": "18c931f91e404cfd93709d168ad347dc", "method": "GET", "endpoint": "/metrics", "status": 200, "latency_ms": 1.26}
-{"time": "2026-12-26T04:08:32+0000", "level": "INFO", "message": "request", "request_id": "e62632873f2c47ca995f44f35da9e216", "method": "GET", "endpoint": "/metrics", "status": 200, "latency_ms": 1.4}
-{"time": "2026-12-26T04:08:37+0000", "level": "INFO", "message": "request", "request_id": "2018ee138f7e46cf9d5d3721bfcaf879", "method": "GET", "endpoint": "/health", "status": 200, "latency_ms": 0.47}
-{"time": "2026-12-26T04:08:37+0000", "level": "INFO", "message": "request", "request_id": "3491d7bf80234d929346ce84b5fc97c4", "method": "GET", "endpoint": "/metrics", "status": 200, "latency_ms": 1.34}
-{"time": "2026-12-26T04:08:42+0000", "level": "INFO", "message": "request", "request_id": "b385879be13842f89e01ffb7a9ac7356", "method": "GET", "endpoint": "/metrics", "status": 200, "latency_ms": 1.37}
+{"time": "2026-12-26T04:17:01+0000", "level": "INFO", "message": "request", "request_id": "df3c33ca80ef44729126ec5042a61e61", "method": "POST", "endpoint": "/predict", "status": 200, "latency_ms": 1.6, "model_ms": 1.05}
+{"time": "2026-12-26T04:17:01+0000", "level": "INFO", "message": "request", "request_id": "2161d295280a45309b5c832400d17f90", "method": "POST", "endpoint": "/predict", "status": 200, "latency_ms": 1.6, "model_ms": 1.05}
+{"time": "2026-12-26T04:17:01+0000", "level": "INFO", "message": "request", "request_id": "33c55adf89a2447eb9bb92368ecadcf4", "method": "POST", "endpoint": "/predict", "status": 200, "latency_ms": 1.62, "model_ms": 1.07}
+{"time": "2026-12-26T04:17:02+0000", "level": "INFO", "message": "request", "request_id": "b92943e5eafc40a888f972f15c613835", "method": "POST", "endpoint": "/predict", "status": 200, "latency_ms": 26.2, "model_ms": 25.43}
+{"time": "2026-12-26T04:17:02+0000", "level": "INFO", "message": "request", "request_id": "7438f24d79a744588ea1d5a395d6f7a4", "method": "POST", "endpoint": "/predict", "status": 200, "latency_ms": 2.1, "model_ms": 1.15}

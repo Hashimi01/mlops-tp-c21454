@@ -1,13 +1,13 @@
+api_requests_total{endpoint="/metrics",method="GET",status="200"} 10.0
 api_requests_total{endpoint="/health",method="GET",status="200"} 6.0
 api_requests_total{endpoint="unmatched",method="GET",status="200"} 1.0
-api_requests_total{endpoint="/metrics",method="GET",status="200"} 9.0
 api_requests_total{endpoint="/predict",method="POST",status="200"} 401.0
 api_requests_total{endpoint="/predict",method="POST",status="422"} 4.0
 api_requests_total{endpoint="/drift",method="GET",status="200"} 4.0
 model_predictions_total{label="malignant"} 173.0
 model_predictions_total{label="benign"} 228.0
-model_predictions_created{label="malignant"} 1.7982580839207315e+09
-model_predictions_created{label="benign"} 1.7982580985904353e+09
+model_predictions_created{label="malignant"} 1.79825860285353e+09
+model_predictions_created{label="benign"} 1.7982586205156717e+09
 model_loaded 1.0
 model_version 4.0
 data_drift_share 0.3

@@ -1,9 +1,9 @@
 {
   "requests": 1000,
-  "mean_ms": 2.56,
-  "median_ms": 1.85,
-  "p95_ms": 2.9,
-  "p99_ms": 14.71,
-  "requests_per_second": 390.1,
+  "mean_ms": 3.27,
+  "median_ms": 2.41,
+  "p95_ms": 3.26,
+  "p99_ms": 18.99,
+  "requests_per_second": 306.0,
   "availability_percent": 100.0
 }

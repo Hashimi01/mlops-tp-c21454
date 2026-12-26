@@ -21,17 +21,17 @@ system: each lab adds a brick to the same project.
 
 ```mermaid
 flowchart LR
-    subgraph DVC["Reproducible pipeline (DVC)"]
-        A[ingest] --> B{{quality gate}} --> C[prepare] --> D[train] --> E[evaluate]
+    subgraph PIPE["Reproducible pipeline (DVC)"]
+        A["ingest"] --> B{{"quality gate"}} --> C["prepare"] --> D["train"] --> E["evaluate"]
     end
-    E --> F[(MLflow registry)]
-    F --> G{{acceptance policy}}
-    G -- candidate, then approval --> H[champion]
-    G -- rejected --> X[no alias]
-    H --> I[FastAPI in Docker]
-    I --> J[Prometheus] --> K[Grafana]
-    J --> L[alerts, incl. data drift]
-    L -. retraining decided by a person .-> DVC
+    E --> F[("MLflow registry")]
+    F --> G{{"acceptance policy"}}
+    G -->|"candidate, then approval"| H["champion"]
+    G -->|"rejected"| X["no alias"]
+    H --> I["FastAPI in Docker"]
+    I --> J["Prometheus"] --> K["Grafana"]
+    J --> L["alerts, data drift included"]
+    L -.->|"retraining decided by a person"| A
 ```
 
 ## The seven labs

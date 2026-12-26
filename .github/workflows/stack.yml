@@ -94,15 +94,15 @@ jobs:
             say python -m registry.validate_model && exit 1  # must be rejected
             say python -m registry.train_register --C 0.1
             say python -m registry.validate_model
-            say python -m registry.promote_model --approved-by Hashimi
+            say python -m registry.promote_model --approved-by ci-demo
             say python -m registry.show_registry
-            say python -m registry.promote_model --rollback --approved-by Hashimi
+            say python -m registry.promote_model --rollback --approved-by ci-demo
             say python -m registry.show_registry
           } | tee $E/tp4_registry.txt
           grep -q rejected $E/tp4_registry.txt
 
       - name: "TP 7: the whole chain against the containers"
-        run: python pipeline.py --approved-by Hashimi --deploy compose 2>&1 | grep -vE 'it/s|^$|INFO' | tee $E/tp7_pipeline.txt
+        run: python pipeline.py --approved-by ci-demo --deploy compose 2>&1 | grep -vE 'it/s|^$|INFO' | tee $E/tp7_pipeline.txt
 
       - name: "TP 6: offline drift analysis"
         run: |

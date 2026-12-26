@@ -1,0 +1,66 @@
+name: ML Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ml-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Run the pipeline from a clean clone
+        run: dvc repro
+      - name: The committed results must be the ones the code produces
+        run: |
+          git diff --exit-code -- reports/
+          dvc metrics show
+      - name: Run tests
+        run: pytest -v --cov=src --cov=app --cov=registry --cov-report=term
+      - name: Second run must have nothing to do
+        run: dvc repro | tee repro.log && ! grep -q "Running stage" repro.log
+      - name: Data and model versions survive a round trip through a DVC remote
+        run: |
+          dvc remote add --local -d storage /tmp/dvc-storage
+          dvc push
+          rm -rf .dvc/cache data models
+          dvc pull
+          dvc status | tee status.log && grep -q "up to date" status.log
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Known vulnerabilities in the runtime dependencies
+        run: |
+          pip install "$(grep -E '^pip-audit==' requirements-dev.txt | cut -d' ' -f1)"
+          pip-audit -r requirements.txt
+      - name: Secrets in the whole Git history
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 \
+            git /repo --no-banner --redact --exit-code 1

@@ -1,0 +1,53 @@
+name: Continuous Training
+
+# TP 3: controlled retraining. The workflow trains and validates, but never promotes: a person does.
+on:
+  workflow_dispatch:
+    inputs:
+      C:
+        description: Regularisation of the logistic regression
+        default: "1.0"
+
+permissions:
+  contents: read
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: requirements-dev.txt}
+      - run: pip install -r requirements-dev.txt
+      - name: Train with the requested setting
+        env:
+          C: ${{ inputs.C }}  # through the environment: an input must never be pasted into a script
+        run: |
+          python - <<'PY'
+          import os, re, pathlib
+          value = float(os.environ["C"])
+          file = pathlib.Path("params.yaml")
+          file.write_text(re.sub(r"(?m)^  C: .*$", f"  C: {value}", file.read_text(), count=1))
+          PY
+          dvc repro
+          dvc metrics diff
+      - name: Validate against the version of the main branch
+        run: |
+          git stash --quiet -- params.yaml
+          python -m registry.train_register
+          python -m registry.validate_model
+          python -m registry.promote_model --approved-by "reference of the main branch"
+          git stash pop --quiet
+          python -m registry.train_register
+          python -m registry.validate_model
+      - name: Registry
+        if: always()
+        run: python -m registry.show_registry | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-model
+          path: |
+            models/model.joblib
+            reports/metrics.json
+            params.yaml

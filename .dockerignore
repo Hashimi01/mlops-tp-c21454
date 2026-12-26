@@ -1,0 +1,9 @@
+# Allow list: nothing else can reach the build context, secrets included.
+*
+!requirements.txt
+!params.yaml
+!src/
+!registry/
+!app/
+**/__pycache__/
+**/*.pyc

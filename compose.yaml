@@ -1,0 +1,98 @@
+# docker compose up --build -d
+# MLflow :5000 | API :8000 | Prometheus :9090 | Grafana :3000, on this machine only.
+name: mlops-tp
+
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+x-image: &image
+  <<: *hardening
+  image: mlops-tp:1.0.0
+  build:
+    context: .
+    args:
+      GIT_COMMIT: ${GIT_COMMIT:-unknown}
+
+services:
+  mlflow:
+    <<: *image
+    # MLflow 3 rejects unknown Host headers: list the names used by the containers and by the host.
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000 --workers 1
+      --allowed-hosts mlflow:5000,localhost:5000,127.0.0.1:5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --serve-artifacts --artifacts-destination /mlartifacts
+    restart: unless-stopped
+    ports: ["127.0.0.1:5000:5000"]
+    volumes:
+      - mlflow_db:/mlflow
+      - mlflow_artifacts:/mlartifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 6
+
+  bootstrap:
+    <<: *image
+    command: python -m registry.bootstrap
+    environment: &registry
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_NAME: ${MODEL_NAME:-BreastCancerClassifier}
+    depends_on:
+      mlflow: {condition: service_healthy}
+
+  api:
+    <<: *image
+    restart: unless-stopped
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    environment:
+      <<: *registry
+      MODEL_ALIAS: ${MODEL_ALIAS:-champion}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+
+  prometheus:
+    <<: *hardening
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus_data:/prometheus
+    # Started, not healthy: Prometheus must also run when the API is down, to raise APIDown.
+    depends_on: [api]
+
+  grafana:
+    <<: *hardening
+    image: grafana/grafana:11.3.0
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      # Read-only visitors and no administrator account: there is no password to protect or to leak.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on: [prometheus]
+
+volumes:
+  prometheus_data:
+  mlflow_db:
+  mlflow_artifacts:

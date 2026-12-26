@@ -1,6 +1,6 @@
 """TP 5: check a running API from the outside.
 
-    python -m scripts.smoke_test --url http://localhost:8000
+python -m scripts.smoke_test --url http://localhost:8000
 """
 
 import argparse

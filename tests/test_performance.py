@@ -16,7 +16,9 @@ def metrics():
 
 
 def test_metrics_belong_to_the_saved_model(metrics):
-    assert compute_metrics(joblib.load(MODEL), *split_xy(pd.read_csv(TEST))) == pytest.approx(metrics)
+    assert compute_metrics(joblib.load(MODEL), *split_xy(pd.read_csv(TEST))) == pytest.approx(
+        metrics
+    )
 
 
 @pytest.mark.parametrize(

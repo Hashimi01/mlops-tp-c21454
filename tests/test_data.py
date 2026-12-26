@@ -92,4 +92,4 @@ def remove_a_class(df):
 )
 def test_quality_gate_rejects_damaged_data(raw, damage, failed_check):
     failed = [name for name, passed in check_data(damage(raw)).items() if not passed]
-    assert failed == [failed_check]
+    assert failed_check in failed

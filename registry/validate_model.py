@@ -1,4 +1,4 @@
-"""TP 4, step 2: apply the acceptance policy of params.yaml. Only a passing version becomes candidate.
+"""TP 4, step 2: apply the acceptance policy. Only a passing version becomes candidate.
 
     python -m registry.validate_model               # latest version
     python -m registry.validate_model --version 2
@@ -16,7 +16,7 @@ from src.config import MODEL_NAME, load_params, tracking_uri
 
 
 def acceptance_checks(metrics: dict, champion: dict | None, policy: dict) -> dict[str, bool]:
-    """Fixed thresholds on the test set, then no regression against the champion in cross-validation.
+    """Fixed thresholds on the test set, then no regression against the champion.
 
     Versions are compared on cross-validation scores: choosing the version with the best test score
     would turn the test set into a selection tool.
@@ -57,7 +57,9 @@ def validate(version: str | None = None) -> bool:
 
     policy = load_params("validate")
     checks = acceptance_checks(metrics, champion_metrics, policy)
-    print(f"Version {version} against {f'champion {champion.version}' if champion else 'no champion'}")
+    print(
+        f"Version {version} against {f'champion {champion.version}' if champion else 'no champion'}"
+    )
     for name, passed in checks.items():
         print(f"  {'PASS' if passed else 'FAIL'}  {name}")
     accepted = all(checks.values())

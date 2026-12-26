@@ -1,7 +1,7 @@
 """TP 6: compare distributions, then measure what the drift costs the model.
 
-    python -m monitoring.detect_drift              # tables in reports/
-    python -m monitoring.detect_drift --evidently  # also an Evidently HTML report
+python -m monitoring.detect_drift              # tables in reports/
+python -m monitoring.detect_drift --evidently  # also an Evidently HTML report
 """
 
 import argparse
@@ -9,7 +9,8 @@ import json
 
 import pandas as pd
 
-from monitoring.simulate_drift import FOLDER, main as simulate
+from monitoring.simulate_drift import FOLDER
+from monitoring.simulate_drift import main as simulate
 from src.config import REPORTS, TARGET, load_params
 from src.drift import SHARE_THRESHOLD, compare, drift_share
 from src.model import compute_metrics, split_xy

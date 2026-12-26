@@ -2,6 +2,7 @@
 
 import logging
 
+import mlflow
 import pytest
 from fastapi.testclient import TestClient
 
@@ -66,13 +67,15 @@ def test_missing_model_gives_503_and_not_a_crash(client, monkeypatch):
     assert client.post("/predict", json={"features": EXAMPLE}).status_code == 503
 
 
-def test_start_without_registry(monkeypatch, tmp_path):
+def test_start_without_registry(client, monkeypatch, tmp_path):
+    uri = mlflow.get_tracking_uri()
     monkeypatch.setenv("MLFLOW_TRACKING_URI", f"sqlite:///{(tmp_path / 'empty.db').as_posix()}")
     before = dict(main.state)
     main.load_model()
     assert main.state["model"] is None
     main.state.update(before)
     main.MODEL_LOADED.set(1)
+    mlflow.set_tracking_uri(uri)  # global in MLflow: the other tests need their registry back
 
 
 def test_internal_error_hides_its_details(client, monkeypatch):

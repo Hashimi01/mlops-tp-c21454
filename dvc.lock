@@ -1,0 +1,107 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+    - path: src/ingest.py
+      hash: md5
+      md5: b8d33a4e9a9ff7f2cd4b7de70a28f8eb
+      size: 402
+    outs:
+    - path: data/raw/breast_cancer.csv
+      hash: md5
+      md5: 5afc23b9622f8f9ffa60824f4e97d0d5
+      size: 121385
+  validate_data:
+    cmd: python -m src.validate_data
+    deps:
+    - path: data/raw/breast_cancer.csv
+      hash: md5
+      md5: 5afc23b9622f8f9ffa60824f4e97d0d5
+      size: 121385
+    - path: src/validate_data.py
+      hash: md5
+      md5: f55ade172fec7a41ce513f9311a4158b
+      size: 2261
+    outs:
+    - path: reports/data_quality.json
+      hash: md5
+      md5: b132fd6a46a8d1d443a8db08fdd96322
+      size: 416
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/breast_cancer.csv
+      hash: md5
+      md5: 5afc23b9622f8f9ffa60824f4e97d0d5
+      size: 121385
+    - path: reports/data_quality.json
+      hash: md5
+      md5: b132fd6a46a8d1d443a8db08fdd96322
+      size: 416
+    - path: src/prepare.py
+      hash: md5
+      md5: b65f77bad90a7682be0b932e2329d3f9
+      size: 533
+    params:
+      params.yaml:
+        prepare.random_state: 42
+        prepare.test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: a0864871521c5b0a3859dc0e54ccbc29
+      size: 24681
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 7bab774b027c20cb0c5d906f7b085507
+      size: 97196
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 7bab774b027c20cb0c5d906f7b085507
+      size: 97196
+    - path: src/model.py
+      hash: md5
+      md5: e2b0be960890ef79b1d4e9c59d1671dc
+      size: 2742
+    - path: src/train.py
+      hash: md5
+      md5: 0f66d35531211ae85102fea9371ef018
+      size: 558
+    params:
+      params.yaml:
+        train.C: 1.0
+        train.max_iter: 1000
+        train.random_state: 42
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: b8db93cb7a3918730104cd71ae9dd91a
+      size: 3089
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: a0864871521c5b0a3859dc0e54ccbc29
+      size: 24681
+    - path: models/model.joblib
+      hash: md5
+      md5: b8db93cb7a3918730104cd71ae9dd91a
+      size: 3089
+    - path: src/evaluate.py
+      hash: md5
+      md5: ba7edd748ba1823943b90df1b6d8848e
+      size: 491
+    - path: src/model.py
+      hash: md5
+      md5: e2b0be960890ef79b1d4e9c59d1671dc
+      size: 2742
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: d5776430bf563a36be44b97513e8e0ef
+      size: 238

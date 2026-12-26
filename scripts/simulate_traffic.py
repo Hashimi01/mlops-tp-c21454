@@ -1,6 +1,6 @@
 """TP 6: send normal then drifted traffic to a running API, and check the live detection.
 
-    python -m scripts.simulate_traffic --prometheus http://localhost:9090
+python -m scripts.simulate_traffic --prometheus http://localhost:9090
 """
 
 import argparse

@@ -25,9 +25,7 @@ def load_data() -> pd.DataFrame:
 
 def split_data(df: pd.DataFrame, test_size: float, random_state: int):
     """Stratified split, done before any transformation is fitted."""
-    return train_test_split(
-        df, test_size=test_size, random_state=random_state, stratify=df[TARGET]
-    )
+    return train_test_split(df, test_size=test_size, random_state=random_state, stratify=df[TARGET])
 
 
 def split_xy(df: pd.DataFrame):
@@ -45,7 +43,7 @@ def build_model(C: float = 1.0, max_iter: int = 1000, random_state: int = 42) ->
 
 
 def cross_validation_scores(model, X, y, folds: int, random_state: int) -> dict[str, float]:
-    """Scores used to compare models. They come from the training set only, never from the test set."""
+    """Scores used to compare models. They never use the test set."""
     splitter = StratifiedKFold(folds, shuffle=True, random_state=random_state)
     scores = cross_validate(model, X, y, cv=splitter, scoring=("f1", "accuracy"))
     return {

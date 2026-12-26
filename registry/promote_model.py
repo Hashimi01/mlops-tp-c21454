@@ -1,7 +1,7 @@
 """TP 4, step 3: controlled promotion and rollback.
 
-    python -m registry.promote_model --approved-by "name"              # candidate -> champion
-    python -m registry.promote_model --rollback --approved-by "name"   # previous  -> champion
+python -m registry.promote_model --approved-by "name"              # candidate -> champion
+python -m registry.promote_model --rollback --approved-by "name"   # previous  -> champion
 """
 
 import argparse
@@ -38,7 +38,9 @@ def promote(approved_by: str, rollback: bool = False) -> str:
     # Prove that the alias points to a model that loads, as the API will do.
     mlflow.sklearn.load_model(f"models:/{MODEL_NAME}@champion")
     before = f"version {champion.version}" if champion else "none"
-    print(f"{'Rollback' if rollback else 'Promotion'}: champion {before} -> version {target.version}")
+    print(
+        f"{'Rollback' if rollback else 'Promotion'}: champion {before} -> version {target.version}"
+    )
     return str(target.version)
 
 

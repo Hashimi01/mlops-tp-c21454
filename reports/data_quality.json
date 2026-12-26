@@ -1,0 +1,15 @@
+{
+  "rows": 569,
+  "columns": 31,
+  "checks": {
+    "schema_columns": true,
+    "validity_numeric_types": true,
+    "completeness_no_missing_value": true,
+    "uniqueness_no_duplicate_row": true,
+    "validity_target_classes": true,
+    "sampling_minority_class_over_20_percent": true,
+    "validity_no_negative_measure": true,
+    "validity_positive_sizes": true,
+    "consistency_worst_not_below_mean": true
+  }
+}

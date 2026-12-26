@@ -1,7 +1,7 @@
 """TP 4, step 1: train a model, log everything needed to trace it, register a new version.
 
-    python -m registry.train_register            # settings of params.yaml
-    python -m registry.train_register --C 0.1    # another experiment, so another version
+python -m registry.train_register            # settings of params.yaml
+python -m registry.train_register --C 0.1    # another experiment, so another version
 """
 
 import argparse

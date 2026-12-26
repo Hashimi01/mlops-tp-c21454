@@ -1,6 +1,6 @@
 """TP 1: compare a trivial baseline and several models, and track every run with MLflow.
 
-    python -m src.experiments
+python -m src.experiments
 """
 
 import mlflow
@@ -44,4 +44,7 @@ def run_experiments() -> list[dict]:
 if __name__ == "__main__":
     print(f"{'model':32} {'CV F1':>8} {'std':>8} {'CV acc':>8}")
     for row in run_experiments():
-        print(f"{row['model']:32} {row['cv_f1']:8.4f} {row['cv_f1_std']:8.4f} {row['cv_accuracy']:8.4f}")
+        print(
+            f"{row['model']:32} {row['cv_f1']:8.4f} "
+            f"{row['cv_f1_std']:8.4f} {row['cv_accuracy']:8.4f}"
+        )

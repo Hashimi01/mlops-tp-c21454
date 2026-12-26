@@ -1,7 +1,7 @@
 """TP 7: the whole chain in one command. Any failing step stops the next ones.
 
-    python pipeline.py --approved-by "name"                    # no Docker needed
-    python pipeline.py --approved-by "name" --deploy compose   # with the Compose stack running
+python pipeline.py --approved-by "name"                    # no Docker needed
+python pipeline.py --approved-by "name" --deploy compose   # with the Compose stack running
 """
 
 import argparse

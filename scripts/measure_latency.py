@@ -1,6 +1,6 @@
 """TP 5: measure the latency and the availability of /predict, one request at a time.
 
-    python -m scripts.measure_latency --requests 500
+python -m scripts.measure_latency --requests 500
 """
 
 import argparse

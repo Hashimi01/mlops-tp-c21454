@@ -1,6 +1,6 @@
 """TP 5 and TP 6: inference API serving the champion of the MLflow registry.
 
-    uvicorn app.main:app --port 8000
+uvicorn app.main:app --port 8000
 """
 
 import os

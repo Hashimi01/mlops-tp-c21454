@@ -30,7 +30,7 @@ DRIFT_ROWS = Gauge("data_drift_window_rows", "Rows in the live window")
 
 
 class JsonFormatter(logging.Formatter):
-    """One JSON object per line. Input features are never logged: in real life they are health data."""
+    """One JSON object per line. Input features are never logged: they would be health data."""
 
     def format(self, record: logging.LogRecord) -> str:
         entry = {

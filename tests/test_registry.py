@@ -2,12 +2,13 @@
 
 import mlflow
 import pytest
+import yaml
 from mlflow import MlflowClient
 
 from registry.promote_model import promote
 from registry.train_register import train_and_register
 from registry.validate_model import acceptance_checks, validate, version_by_alias
-from src.config import MODEL_NAME, load_params
+from src.config import MODEL_NAME, ROOT, load_params
 
 GOOD = {"accuracy": 0.95, "f1_score": 0.95, "recall_malignant": 0.95, "cv_f1": 0.95}
 
@@ -66,5 +67,6 @@ def test_run_is_traceable(registry):
     version = version_by_alias(MlflowClient(), "champion")
     run = mlflow.get_run(version.run_id).data
     assert {"C", "random_state", "test_size"} <= set(run.params)
-    assert len(run.tags["data_md5"]) == 32
+    lock = yaml.safe_load((ROOT / "dvc.lock").read_text())
+    assert run.tags["data_md5"] == lock["stages"]["ingest"]["outs"][0]["md5"]
     assert run.tags["git_commit"]

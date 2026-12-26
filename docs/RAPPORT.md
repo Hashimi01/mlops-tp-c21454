@@ -160,6 +160,9 @@ mesuré. En contrepartie, il y a un délai réseau et des services à exploiter.
 
 ![Tableau de bord Grafana pendant la dérive simulée](evidence/tp6_grafana.png)
 
+Le pic à 100 % vient du test de latence : il envoie 1000 fois le même patient, ce qui est bien une dérive.
+Le palier à 30 % est la dérive simulée.
+
 | Indicateur | Métrique | Seuil d'alerte |
 |---|---|---|
 | Disponibilité | `up`, `model_loaded` | 30 s |
@@ -182,6 +185,10 @@ de 0,05, il y aurait en moyenne 1,5 fausse alerte par comparaison.
 | Exemple climatique du cours | 2 sur 2 | - | - |
 | Données stables (jeu de test) | 0 sur 30 | 0,982 | 1 sur 42 |
 | Appareil mal calibré : tailles + 25 % | 9 sur 30 | **0,825** | 0 sur 42 |
+
+**Vérification indépendante.** Evidently AI trouve les mêmes nombres, 9 variables sur 30
+([capture](evidence/tp6_evidently.png)). Il conclut pourtant « pas de dérive », car son seuil par défaut est de
+50 % des variables : le seuil est un choix, pas une vérité.
 
 **Ce que montre le troisième cas.** Aucun cancer n'est manqué, mais 20 personnes saines sur 72 sont
 déclarées malades. Regarder le seul rappel des tumeurs malignes ferait croire que tout va bien.

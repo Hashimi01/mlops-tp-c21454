@@ -1,0 +1,102 @@
+$ dvc repro            # experiment 1: first run
+Running stage 'ingest':
+> python -m src.ingest
+Raw data written: 569 rows, 31 columns
+Stage 'validate_data' didn't change, skipping
+Running stage 'prepare':
+> python -m src.prepare
+Preparation finished: 455 training rows, 114 test rows
+Running stage 'train':
+> python -m src.train
+Training finished
+Updating lock file 'dvc.lock'
+Running stage 'evaluate':
+> python -m src.evaluate
+{
+  "accuracy": 0.9824561403508771,
+  "precision": 0.9861111111111112,
+  "recall": 0.9861111111111112,
+  "f1_score": 0.9861111111111112,
+  "recall_malignant": 0.9761904761904762,
+  "roc_auc": 0.9953703703703703,
+  "missed_malignant": 1
+}
+Updating lock file 'dvc.lock'
+To track the changes with git, run:
+	git add dvc.lock
+To enable auto staging, run:
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+$ dvc repro            # experiment 2: nothing changed
+Stage 'ingest' didn't change, skipping
+Stage 'validate_data' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'train' didn't change, skipping
+Stage 'evaluate' didn't change, skipping
+Data and pipelines are up to date.
+$ dvc repro            # experiment 3: train.C from 1.0 to 0.1
+Stage 'ingest' didn't change, skipping
+Stage 'validate_data' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Running stage 'train':
+> python -m src.train
+Training finished
+Updating lock file 'dvc.lock'
+Running stage 'evaluate':
+> python -m src.evaluate
+{
+  "accuracy": 0.9736842105263158,
+  "precision": 0.9726027397260274,
+  "recall": 0.9861111111111112,
+  "f1_score": 0.9793103448275862,
+  "recall_malignant": 0.9523809523809523,
+  "roc_auc": 0.9957010582010581,
+  "missed_malignant": 2
+}
+Updating lock file 'dvc.lock'
+To track the changes with git, run:
+	git add dvc.lock
+To enable auto staging, run:
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+$ dvc params diff
+Path         Param    HEAD    workspace
+params.yaml  train.C  1.0     0.1
+$ dvc metrics diff
+Path                  Metric            HEAD     workspace    Change
+reports/metrics.json  accuracy          0.98246  0.97368      -0.00877
+reports/metrics.json  f1_score          0.98611  0.97931      -0.0068
+reports/metrics.json  missed_malignant  1        2            1
+reports/metrics.json  precision         0.98611  0.9726       -0.01351
+reports/metrics.json  recall_malignant  0.97619  0.95238      -0.02381
+reports/metrics.json  roc_auc           0.99537  0.9957       0.00033
+
+$ dvc dag
+               +--------+        
+               | ingest |        
+               +--------+        
+             ***         ***     
+            *               *    
+          **                 *** 
++---------------+               *
+| validate_data |            *** 
++---------------+           *    
+             ***         ***     
+                *       *        
+                 **   **         
+              +---------+        
+              | prepare |        
+              +---------+        
+               *         **      
+             **            *     
+            *               **   
+      +-------+               *  
+      | train |             **   
+      +-------+            *     
+               *         **      
+                **     **        
+                  *   *          
+              +----------+       
+              | evaluate |       
+              +----------+       

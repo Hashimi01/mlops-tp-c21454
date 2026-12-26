@@ -1,0 +1,5 @@
+{"time": "2026-12-26T04:08:27+0000", "level": "INFO", "message": "request", "request_id": "18c931f91e404cfd93709d168ad347dc", "method": "GET", "endpoint": "/metrics", "status": 200, "latency_ms": 1.26}
+{"time": "2026-12-26T04:08:32+0000", "level": "INFO", "message": "request", "request_id": "e62632873f2c47ca995f44f35da9e216", "method": "GET", "endpoint": "/metrics", "status": 200, "latency_ms": 1.4}
+{"time": "2026-12-26T04:08:37+0000", "level": "INFO", "message": "request", "request_id": "2018ee138f7e46cf9d5d3721bfcaf879", "method": "GET", "endpoint": "/health", "status": 200, "latency_ms": 0.47}
+{"time": "2026-12-26T04:08:37+0000", "level": "INFO", "message": "request", "request_id": "3491d7bf80234d929346ce84b5fc97c4", "method": "GET", "endpoint": "/metrics", "status": 200, "latency_ms": 1.34}
+{"time": "2026-12-26T04:08:42+0000", "level": "INFO", "message": "request", "request_id": "b385879be13842f89e01ffb7a9ac7356", "method": "GET", "endpoint": "/metrics", "status": 200, "latency_ms": 1.37}

@@ -113,7 +113,7 @@ jobs:
       - name: "TP 6: live drift and Prometheus alert"
         run: |
           python -m scripts.simulate_traffic --prometheus http://localhost:9090 | tee $E/tp6_live_drift.txt
-          docker compose logs --no-log-prefix api | grep '"request"' | tail -5 | tee $E/tp6_logs.jsonl
+          docker compose logs --no-log-prefix api | grep '"/predict"' | tail -5 | tee $E/tp6_logs.jsonl
           curl -s localhost:8000/metrics | grep -E '^(api_requests_total|model_|data_drift_share|data_drift_window)' | tee $E/tp6_metrics.txt
 
       # Playwright is a tool of this workflow only, not a dependency of the project.

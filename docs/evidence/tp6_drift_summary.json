@@ -1,0 +1,46 @@
+climate_reference: 1000 rows
+climate_production: 1000 rows
+breast_cancer_reference: 455 rows
+breast_cancer_stable: 114 rows
+breast_cancer_production: 114 rows
+{
+  "climate": {
+    "drifted_features": 2,
+    "features": 2,
+    "drift_share": 1.0,
+    "max_psi": 3.0487,
+    "drift_detected": true
+  },
+  "breast_cancer_stable": {
+    "drifted_features": 0,
+    "features": 30,
+    "drift_share": 0.0,
+    "max_psi": 0.2138,
+    "drift_detected": false,
+    "performance": {
+      "accuracy": 0.9825,
+      "precision": 0.9861,
+      "recall": 0.9861,
+      "f1_score": 0.9861,
+      "recall_malignant": 0.9762,
+      "roc_auc": 0.9954,
+      "missed_malignant": 1
+    }
+  },
+  "breast_cancer_drift": {
+    "drifted_features": 9,
+    "features": 30,
+    "drift_share": 0.3,
+    "max_psi": 1.9201,
+    "drift_detected": true,
+    "performance": {
+      "accuracy": 0.8246,
+      "precision": 1.0,
+      "recall": 0.7222,
+      "f1_score": 0.8387,
+      "recall_malignant": 1.0,
+      "roc_auc": 0.996,
+      "missed_malignant": 0
+    }
+  }
+}

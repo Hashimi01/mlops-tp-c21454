@@ -1,0 +1,3 @@
+feature,reference_mean,current_mean,ks_statistic,p_value,psi,drift
+temperature,27.913325,35.134805,0.717,0.0,3.048686,True
+humidity,59.348973,47.98541,0.489,0.0,1.400542,True

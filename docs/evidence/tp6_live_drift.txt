@@ -1,0 +1,3 @@
+Normal traffic:  {'status': 'ready', 'rows': 100, 'drift_share': 0.0, 'drift_detected': False, 'drifted_features': []}
+Drifted traffic: {'status': 'ready', 'rows': 100, 'drift_share': 0.3, 'drift_detected': True, 'drifted_features': ['mean radius', 'mean perimeter', 'mean area', 'radius error', 'perimeter error', 'area error', 'worst radius', 'worst perimeter', 'worst area']}
+Prometheus alert DataDrift: firing

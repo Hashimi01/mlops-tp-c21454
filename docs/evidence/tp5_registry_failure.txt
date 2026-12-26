@@ -1,0 +1,4 @@
+$ docker compose down && docker compose up -d
+Champion already present: version 1
+MLflow stopped, API restarted: GET /health -> 503
+MLflow back, API restarted: GET /health -> 200 {"status":"healthy","model":{"name":"BreastCancerClassifier","version":"1","alias":"champion","run_id":"6b898c2e5c7c4963a912fd2d2759b05e"}}

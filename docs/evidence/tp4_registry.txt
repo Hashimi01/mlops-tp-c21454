@@ -1,0 +1,51 @@
+
+$ python -m registry.show_registry
+| Version | C | Accuracy | F1 | Malignant recall | CV F1 | Status | Aliases |
+|---|---|---|---|---|---|---|---|
+| 1 | 1.0 | 0.9825 | 0.9861 | 0.9762 | 0.9825 | passed | candidate, champion |
+
+$ python -m registry.train_register --C 0.000001
+🏃 View run logistic_regression_C=1e-06 at: http://localhost:5000/#/experiments/1/runs/1b092d9e6ce2401388617d13e9b9b809
+🧪 View experiment at: http://localhost:5000/#/experiments/1
+Registered BreastCancerClassifier version 2: C=1e-06, accuracy=0.6316, F1=0.7742, CV F1=0.7703
+
+$ python -m registry.validate_model
+Version 2 against champion 1
+  FAIL  accuracy
+  FAIL  f1_score
+  FAIL  recall_malignant
+  FAIL  no_regression_vs_champion
+Validation failed: promotion rejected, aliases unchanged
+
+$ python -m registry.train_register --C 0.1
+🏃 View run logistic_regression_C=0.1 at: http://localhost:5000/#/experiments/1/runs/af8ba14d9ace4b34ba33c6584e579049
+🧪 View experiment at: http://localhost:5000/#/experiments/1
+Registered BreastCancerClassifier version 3: C=0.1, accuracy=0.9737, F1=0.9793, CV F1=0.9861
+
+$ python -m registry.validate_model
+Version 3 against champion 1
+  PASS  accuracy
+  PASS  f1_score
+  PASS  recall_malignant
+  PASS  no_regression_vs_champion
+Validation passed: alias candidate -> version 3
+
+$ python -m registry.promote_model --approved-by ci-demo
+Promotion: champion version 1 -> version 3
+
+$ python -m registry.show_registry
+| Version | C | Accuracy | F1 | Malignant recall | CV F1 | Status | Aliases |
+|---|---|---|---|---|---|---|---|
+| 1 | 1.0 | 0.9825 | 0.9861 | 0.9762 | 0.9825 | passed | previous |
+| 2 | 1e-06 | 0.6316 | 0.7742 | 0.0000 | 0.7703 | rejected | - |
+| 3 | 0.1 | 0.9737 | 0.9793 | 0.9524 | 0.9861 | passed | candidate, champion |
+
+$ python -m registry.promote_model --rollback --approved-by ci-demo
+Rollback: champion version 3 -> version 1
+
+$ python -m registry.show_registry
+| Version | C | Accuracy | F1 | Malignant recall | CV F1 | Status | Aliases |
+|---|---|---|---|---|---|---|---|
+| 1 | 1.0 | 0.9825 | 0.9861 | 0.9762 | 0.9825 | passed | champion |
+| 2 | 1e-06 | 0.6316 | 0.7742 | 0.0000 | 0.7703 | rejected | - |
+| 3 | 0.1 | 0.9737 | 0.9793 | 0.9524 | 0.9861 | passed | candidate, previous |

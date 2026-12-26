@@ -1,0 +1,19 @@
+$ docker compose ps
+SERVICE      STATUS                     PORTS
+api          Up 6 seconds (healthy)     127.0.0.1:8000->8000/tcp
+bootstrap    Exited (0) 6 seconds ago   
+grafana      Up 6 seconds               127.0.0.1:3000->3000/tcp
+mlflow       Up 21 seconds (healthy)    127.0.0.1:5000->5000/tcp, 8000/tcp
+prometheus   Up 6 seconds               127.0.0.1:9090->9090/tcp
+
+$ docker compose logs bootstrap
+Registered BreastCancerClassifier version 1: C=1.0, accuracy=0.9825, F1=0.9861, CV F1=0.9825
+Version 1 against no champion
+  PASS  accuracy
+  PASS  f1_score
+  PASS  recall_malignant
+Validation passed: alias candidate -> version 1
+Promotion: champion none -> version 1
+
+$ docker compose exec api id
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)

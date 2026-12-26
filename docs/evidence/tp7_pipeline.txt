@@ -1,0 +1,44 @@
+=== Step 1: data, quality gate, training and evaluation (DVC) ===
+Stage 'ingest' didn't change, skipping
+Stage 'validate_data' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'train' didn't change, skipping
+Stage 'evaluate' didn't change, skipping
+Data and pipelines are up to date.
+=== Step 2: automated tests ===
+........................................................                                                                                       [100%]
+================================================================== warnings summary ==================================================================
+../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+56 passed, 1 warning in 13.59s
+=== Step 3: registration in MLflow ===
+Registered model 'BreastCancerClassifier' already exists. Creating a new version of this model...
+Created version '4' of model 'BreastCancerClassifier'.
+🏃 View run logistic_regression_C=1.0 at: http://localhost:5000/#/experiments/1/runs/82f3677a1edf49f284e14a9d2a14a4f8
+🧪 View experiment at: http://localhost:5000/#/experiments/1
+Registered BreastCancerClassifier version 4: C=1.0, accuracy=0.9825, F1=0.9861, CV F1=0.9825
+=== Step 4: acceptance policy ===
+Version 4 against champion 1
+  PASS  accuracy
+  PASS  f1_score
+  PASS  recall_malignant
+  PASS  no_regression_vs_champion
+Validation passed: alias candidate -> version 4
+=== Step 5: promotion ===
+Promotion: champion version 1 -> version 4
+=== Step 6: deployment (compose) and smoke tests ===
+ Container mlops-tp-api-1 Restarting 
+ Container mlops-tp-api-1 Started 
+| Test | Expected | Received | Result |
+|---|---|---|---|
+| Health check | 200 | 200 | PASS |
+| Documentation | 200 | 200 | PASS |
+| Metrics | 200 | 200 | PASS |
+| Valid input | 200 | 200 | PASS |
+| Too short input | 422 | 422 | PASS |
+| Wrong type | 422 | 422 | PASS |
+| Negative measure | 422 | 422 | PASS |
+| Missing field | 422 | 422 | PASS |
+Pipeline completed successfully

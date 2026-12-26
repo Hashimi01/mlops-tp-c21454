@@ -1,0 +1,3 @@
+200 random windows of 100 rows, alert at 20% of the features
+no drift    share: min 0%, max 10%, alerts 0.0%
+sizes +25%  share: min 13%, max 40%, alerts 82.0%

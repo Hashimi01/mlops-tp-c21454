@@ -1,0 +1,53 @@
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+      - src/ingest.py
+    outs:
+      - data/raw/breast_cancer.csv
+
+  validate_data:
+    cmd: python -m src.validate_data
+    deps:
+      - src/validate_data.py
+      - data/raw/breast_cancer.csv
+    outs:
+      - reports/data_quality.json:
+          cache: false
+
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - src/prepare.py
+      - data/raw/breast_cancer.csv
+      - reports/data_quality.json  # no preparation before the quality gate
+    params:
+      - prepare.test_size
+      - prepare.random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - src/model.py
+      - data/processed/train.csv
+    params:
+      - train.C
+      - train.max_iter
+      - train.random_state
+    outs:
+      - models/model.joblib
+
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - src/model.py
+      - models/model.joblib
+      - data/processed/test.csv
+    metrics:
+      - reports/metrics.json:
+          cache: false

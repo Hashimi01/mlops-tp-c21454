@@ -61,17 +61,27 @@ jobs:
 
       - name: "TP 5: data survives a restart, and a registry failure gives a clean 503"
         run: |
-          { docker compose down; docker compose up -d; } 2>&1 | tail -3
-          curl -sf localhost:8000/health
-          docker compose stop mlflow && docker compose restart api
-          for i in $(seq 1 60); do code=$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/health || true); [ "$code" = 503 ] && break; sleep 2; done
-          { echo "MLflow stopped, API restarted: GET /health -> $code"; } | tee $E/tp5_registry_failure.txt
-          [ "$code" = 503 ]
-          docker compose start mlflow
-          for i in $(seq 1 30); do curl -sf localhost:5000/health > /dev/null && break; sleep 2; done
-          docker compose restart api
-          for i in $(seq 1 60); do curl -sf localhost:8000/health > /dev/null && break; sleep 2; done
-          { echo -n "MLflow back, API restarted: "; curl -sf localhost:8000/health; echo; } | tee -a $E/tp5_registry_failure.txt
+          wait_for() {  # url, expected status
+            for i in $(seq 1 60); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$1" || true)
+              [ "$code" = "$2" ] && return; sleep 2
+            done
+            echo "$1 answers $code instead of $2"; return 1
+          }
+          docker compose down && docker compose up -d
+          wait_for localhost:8000/health 200
+          {
+            echo '$ docker compose down && docker compose up -d'
+            docker compose logs --no-log-prefix bootstrap | grep Champion
+            docker compose stop mlflow 2> /dev/null && docker compose restart api 2> /dev/null
+            wait_for localhost:8000/health 503
+            echo "MLflow stopped, API restarted: GET /health -> $code"
+            docker compose start mlflow 2> /dev/null
+            wait_for localhost:5000/health 200
+            docker compose restart api 2> /dev/null
+            wait_for localhost:8000/health 200
+            echo "MLflow back, API restarted: GET /health -> $code $(curl -sf localhost:8000/health)"
+          } | tee $E/tp5_registry_failure.txt
 
       - name: "TP 4: versions, rejection, promotion and rollback on the MLflow server"
         env:
